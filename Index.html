@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Light &amp; Sound — Grade 4 Science</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sun:#FFD600;--sun-light:#FFF176;--sun-deep:#FF8F00;
+    --wave:#1565C0;--wave-light:#42A5F5;--wave-pale:#E3F2FD;
+    --deep:#0D1B3E;--accent:#FF6F00;--white:#FFFFFF;
+    --radius:18px;--shadow:0 6px 24px rgba(13,27,62,0.13);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito',sans-serif;background:linear-gradient(160deg,#0D1B3E 0%,#1565C0 55%,#0D47A1 100%);min-height:100vh;color:var(--deep);}
+
+/* HEADER */
+header{background:linear-gradient(135deg,var(–sun-deep) 0%,var(–sun) 60%,#FFF59D 100%);padding:28px 24px 20px;text-align:center;position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.25);}
+header::before{content:’’;position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(255,255,255,0.3) 0%,transparent 60%),radial-gradient(ellipse at 80% 30%,rgba(255,200,0,0.4) 0%,transparent 50%);}
+.header-inner{position:relative;z-index:1;}
+.grade-badge{display:inline-block;background:var(–deep);color:var(–sun);font-family:‘Baloo 2’,cursive;font-size:0.85rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:4px 16px;border-radius:20px;margin-bottom:8px;}
+header h1{font-family:‘Baloo 2’,cursive;font-size:clamp(1.8rem,5vw,3rem);font-weight:800;color:var(–deep);text-shadow:0 2px 0 rgba(255,255,255,0.4);line-height:1.1;}
+header p{font-size:1rem;color:var(–deep);opacity:0.8;margin-top:6px;font-weight:600;}
+.icons-row{display:flex;justify-content:center;gap:10px;font-size:1.8rem;margin-top:10px;animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+
+/* NAV */
+nav{background:var(–deep);padding:12px 20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;border-bottom:3px solid var(–sun);}
+nav a{color:var(–sun-light);text-decoration:none;font-weight:700;font-size:0.82rem;padding:6px 13px;border-radius:20px;background:rgba(255,214,0,0.1);border:1.5px solid rgba(255,214,0,0.25);transition:all 0.2s;cursor:pointer;}
+nav a:hover,nav a.active{background:var(–sun);color:var(–deep);border-color:var(–sun);}
+
+/* MAIN */
+main{max-width:900px;margin:0 auto;padding:28px 16px 60px;}
+.unit-section{display:flex;flex-direction:column;gap:28px;}
+
+/* CARDS */
+.card{background:var(–white);border-radius:var(–radius);box-shadow:var(–shadow);overflow:hidden;animation:slideUp 0.45s ease both;}
+@keyframes slideUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.card:nth-child(2){animation-delay:.07s;}.card:nth-child(3){animation-delay:.14s;}.card:nth-child(4){animation-delay:.21s;}
+.card-header{padding:16px 22px 14px;display:flex;align-items:center;gap:12px;}
+.card-header .icon{font-size:1.6rem;}
+.card-header h2{font-family:‘Baloo 2’,cursive;font-size:1.25rem;font-weight:800;color:var(–white);line-height:1.2;}
+.card-header small{font-size:0.78rem;font-weight:600;opacity:0.85;display:block;}
+.ch-learn{background:linear-gradient(135deg,#1565C0,#42A5F5);}
+.ch-drag{background:linear-gradient(135deg,#FF6F00,#FFA000);}
+.ch-blank{background:linear-gradient(135deg,#2E7D32,#66BB6A);}
+.ch-quiz{background:linear-gradient(135deg,#6A1B9A,#AB47BC);}
+.card-body{padding:22px;}
+
+/* LEARN */
+.learn-intro{background:#E3F2FD;border-left:5px solid var(–wave-light);border-radius:10px;padding:14px 18px;margin-bottom:18px;font-size:1rem;line-height:1.7;color:var(–deep);}
+.learn-intro strong{color:var(–wave);}
+.learn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-bottom:18px;}
+.learn-tile{border-radius:14px;padding:16px;border:2px solid transparent;transition:transform .2s,box-shadow .2s;cursor:default;}
+.learn-tile:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,0.1);}
+.lt-a{background:#FFF8E1;border-color:#FFD600;}.lt-b{background:#E8F5E9;border-color:#66BB6A;}
+.lt-c{background:#E3F2FD;border-color:#42A5F5;}.lt-d{background:#FCE4EC;border-color:#EF9A9A;}
+.learn-tile .tile-icon{font-size:1.8rem;margin-bottom:6px;}
+.learn-tile h3{font-size:0.95rem;font-weight:800;color:var(–deep);margin-bottom:5px;}
+.learn-tile p{font-size:0.88rem;line-height:1.55;color:#444;}
+.learn-summary{background:#F3E5F5;border-left:5px solid #AB47BC;border-radius:10px;padding:14px 18px;font-size:0.95rem;line-height:1.7;color:var(–deep);}
+
+/* SPEAK BTN */
+.speak-btn{display:inline-flex;align-items:center;gap:5px;background:var(–sun);border:none;border-radius:20px;padding:5px 13px;font-size:0.8rem;font-weight:700;color:var(–deep);cursor:pointer;transition:background .2s,transform .15s;font-family:‘Nunito’,sans-serif;margin-top:8px;}
+.speak-btn:hover{background:var(–sun-deep);color:#fff;transform:scale(1.04);}
+.speak-btn.speaking{background:#42A5F5;color:#fff;}
+
+/* DRAG */
+.drag-instruction{background:#FFF3E0;border-radius:10px;padding:12px 16px;font-size:0.9rem;margin-bottom:18px;font-weight:600;color:#E65100;text-align:center;}
+.drag-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:560px){.drag-cols{grid-template-columns:1fr;}}
+.drag-bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;min-height:50px;background:#F5F5F5;border-radius:12px;padding:12px;border:2px dashed #BDBDBD;align-content:flex-start;}
+.drag-item{background:var(–sun);color:var(–deep);font-weight:800;font-size:0.85rem;padding:7px 14px;border-radius:20px;cursor:grab;user-select:none;transition:transform .15s,box-shadow .15s,opacity .15s;border:2px solid var(–sun-deep);}
+.drag-item:hover{transform:scale(1.06);box-shadow:0 4px 12px rgba(0,0,0,0.15);}
+.drag-item.dragging{opacity:0.4;}
+.drop-zone{min-height:90px;border-radius:12px;padding:12px;border:2.5px dashed #BDBDBD;transition:background .2s,border-color .2s;display:flex;flex-direction:column;gap:6px;flex-wrap:wrap;align-content:flex-start;}
+.drop-zone.over{background:#E3F2FD;border-color:var(–wave-light);}
+.drop-zone h4{font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.dz-left{background:#E3F2FD;border-color:#90CAF9;}.dz-left h4{color:#1565C0;}
+.dz-right{background:#FFF3E0;border-color:#FFCC80;}.dz-right h4{color:#E65100;}
+.drag-feedback{text-align:center;font-weight:700;font-size:0.9rem;padding:10px;border-radius:10px;margin-top:12px;display:none;}
+.drag-feedback.show{display:block;}
+.drag-feedback.correct{background:#E8F5E9;color:#2E7D32;}
+.drag-feedback.wrong{background:#FFEBEE;color:#B71C1C;}
+.check-btn{margin-top:14px;width:100%;background:linear-gradient(135deg,var(–wave),#42A5F5);color:#fff;border:none;border-radius:12px;padding:12px;font-size:1rem;font-weight:800;cursor:pointer;font-family:‘Nunito’,sans-serif;transition:opacity .2s,transform .15s;}
+.check-btn:hover{opacity:.9;transform:translateY(-2px);}
+.reset-drag{background:#EF5350;color:#fff;border:none;border-radius:20px;padding:6px 14px;font-size:0.82rem;font-weight:700;cursor:pointer;font-family:‘Nunito’,sans-serif;transition:opacity .2s;margin-left:auto;display:block;margin-top:8px;}
+.reset-drag:hover{opacity:.85;}
+
+/* FIB */
+.fib-list{display:flex;flex-direction:column;gap:18px;}
+.fib-item{background:#F8F9FA;border-radius:12px;padding:16px 18px;}
+.fib-item label{font-size:0.95rem;font-weight:700;color:var(–deep);display:block;margin-bottom:10px;line-height:1.6;}
+.fib-item input{border:2.5px solid #BDBDBD;border-radius:8px;padding:8px 12px;font-size:0.95rem;font-family:‘Nunito’,sans-serif;width:100%;max-width:320px;transition:border-color .2s;color:var(–deep);}
+.fib-item input:focus{outline:none;border-color:var(–wave-light);}
+.fib-item input.correct{border-color:#66BB6A;background:#F1F8E9;}
+.fib-item input.wrong{border-color:#EF5350;background:#FFEBEE;}
+.fib-hint{font-size:0.8rem;color:#888;margin-top:6px;display:none;}
+.fib-hint.show{display:block;}
+.submit-btn{margin-top:14px;width:100%;background:linear-gradient(135deg,#2E7D32,#66BB6A);color:#fff;border:none;border-radius:12px;padding:12px;font-size:1rem;font-weight:800;cursor:pointer;font-family:‘Nunito’,sans-serif;transition:opacity .2s,transform .15s;}
+.submit-btn:hover{opacity:.9;transform:translateY(-2px);}
+.score-bar{margin-top:14px;border-radius:12px;padding:12px 18px;text-align:center;font-weight:800;font-size:1rem;display:none;}
+.score-bar.show{display:block;}
+.score-bar.great{background:#E8F5E9;color:#1B5E20;}
+.score-bar.ok{background:#FFF8E1;color:#E65100;}
+.score-bar.poor{background:#FFEBEE;color:#B71C1C;}
+
+/* QUIZ */
+.quiz-list{display:flex;flex-direction:column;gap:20px;}
+.quiz-q{background:#F8F9FA;border-radius:12px;padding:16px 18px;}
+.quiz-q p{font-weight:700;font-size:0.95rem;color:var(–deep);margin-bottom:12px;line-height:1.6;}
+.quiz-options{display:flex;flex-direction:column;gap:7px;}
+.quiz-option{display:flex;align-items:center;gap:10px;background:var(–white);border:2px solid #E0E0E0;border-radius:10px;padding:10px 14px;cursor:pointer;transition:all .18s;font-size:0.9rem;font-weight:600;color:var(–deep);}
+.quiz-option:hover{border-color:var(–wave-light);background:var(–wave-pale);}
+.quiz-option.selected{border-color:#1565C0;background:#DCEEFB;}
+.quiz-option.correct{border-color:#2E7D32;background:#E8F5E9;color:#1B5E20;}
+.quiz-option.wrong{border-color:#C62828;background:#FFEBEE;color:#B71C1C;}
+.opt-letter{width:26px;height:26px;border-radius:50%;background:#E0E0E0;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:800;flex-shrink:0;transition:background .18s;}
+.quiz-option.selected .opt-letter{background:#1565C0;color:#fff;}
+.quiz-option.correct .opt-letter{background:#2E7D32;color:#fff;}
+.quiz-option.wrong .opt-letter{background:#C62828;color:#fff;}
+.quiz-submit{margin-top:14px;width:100%;background:linear-gradient(135deg,#6A1B9A,#AB47BC);color:#fff;border:none;border-radius:12px;padding:12px;font-size:1rem;font-weight:800;cursor:pointer;font-family:‘Nunito’,sans-serif;transition:opacity .2s,transform .15s;}
+.quiz-submit:hover{opacity:.9;transform:translateY(-2px);}
+
+/* UNIT NAV */
+.unit-nav{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.08);border-radius:var(–radius);padding:16px 22px;color:var(–white);font-weight:700;font-size:0.9rem;}
+.unit-nav span{opacity:.7;font-size:0.8rem;display:block;}
+.unit-nav .nav-btns{display:flex;gap:8px;}
+.unit-nav button{background:var(–sun);color:var(–deep);border:none;border-radius:20px;padding:8px 20px;font-weight:800;font-family:‘Nunito’,sans-serif;cursor:pointer;transition:transform .15s;font-size:0.9rem;}
+.unit-nav button:hover{transform:scale(1.04);}
+
+/* HOVER-TO-READ */
+.hoverable-q{cursor:default;position:relative;transition:background .2s;border-radius:8px;padding:2px 4px;margin:-2px -4px;}
+.hoverable-q::after{content:‘🔊’;position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:0.85rem;opacity:0;transition:opacity .3s;pointer-events:none;}
+.hoverable-q.hov-pending::after{opacity:0.45;}
+.hoverable-q.hov-reading{background:rgba(255,214,0,0.18);}
+.hoverable-q.hov-reading::after{opacity:1;}
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="grade-badge">Grade 4 Science · Ontario Curriculum</div>
+    <h1>💡 Light &amp; Sound 🔊</h1>
+    <p id="unit-subtitle">C1.1 — How Devices Affect Our Society</p>
+    <div class="icons-row">💡 📻 🔦 🎵 📡 🔊 🌟 🎶</div>
+  </div>
+</header>
+
+<nav>
+  <a onclick="showUnit(1)" class="active">C1.1 Society</a>
+  <a onclick="showUnit(2)">C1.2 Environment</a>
+  <a onclick="showUnit(3)">C2.1 Light Sources</a>
+  <a onclick="showUnit(4)">C2.2 Emit vs Reflect</a>
+  <a onclick="showUnit(5)">C2.3 Properties of Light</a>
+  <a onclick="showUnit(6)">C2.4 Properties of Sound</a>
+  <a onclick="showUnit(7)">C2.5 Vibrations</a>
+  <a onclick="showUnit(8)">C2.6 Materials</a>
+  <a onclick="showUnit(9)">C2.7 Light &amp; Heat</a>
+  <a onclick="showUnit(10)">C2.8 Sensory Devices</a>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════
+     UNIT 1 · C1.1 · Society
+═══════════════════════════════════════════════ -->
+
+<div id="unit-1" class="unit-section">
+
+  <div class="card">
+    <div class="card-header ch-learn"><span class="icon">📖</span><div><h2>Learn It</h2><small>C1.1 · How Devices That Use Light and Sound Help Society</small></div></div>
+    <div class="card-body">
+      <div class="learn-intro" id="i1-0"><strong>What is society?</strong> Society is all of us — every person in your city, your country, and the world. When we say something helps <strong>society</strong>, we mean it helps people every day. Many devices use <strong>light</strong>, <strong>sound</strong>, or <strong>both</strong> to make life better, safer, and easier.<br><button class="speak-btn" onclick="speakEl('i1-0',this)">🔊 Read to me</button></div>
+      <div class="learn-grid">
+        <div class="learn-tile lt-a" id="i1-1"><div class="tile-icon">💡</div><h3>Devices That Use Light</h3><p>Street lights keep roads safe at night. Traffic lights tell drivers when to stop and go. Hospitals use bright lights during surgery so doctors can see clearly. Lighthouses flash light to warn ships away from rocks.</p><button class="speak-btn" onclick="speakEl('i1-1',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-b" id="i1-2"><div class="tile-icon">🔊</div><h3>Devices That Use Sound</h3><p>Fire alarms make a loud sound to warn people about danger. Radios and speakers let us hear music and news. Doctors use <strong>ultrasound</strong> machines to look inside the body using sound. Foghorns warn ships in thick fog.</p><button class="speak-btn" onclick="speakEl('i1-2',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-c" id="i1-3"><div class="tile-icon">📱</div><h3>Devices That Use Both</h3><p>Smartphones use light to show us the screen and sound to let us talk and hear music. Televisions use light for the picture and sound for voices and music. Computers use both light and sound to help us learn and communicate.</p><button class="speak-btn" onclick="speakEl('i1-3',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-d" id="i1-4"><div class="tile-icon">🚨</div><h3>Safety Devices</h3><p>Ambulances use flashing lights and loud sirens so other drivers move out of the way. Smoke detectors use a loud beep to warn families of fire. Hearing aids use sound technology to help people who have trouble hearing.</p><button class="speak-btn" onclick="speakEl('i1-4',this)">🔊 Read to me</button></div>
+      </div>
+      <div class="learn-summary" id="i1-5"><strong>Remember:</strong> Devices that use light and sound have changed society in many important ways. They keep us <strong>safe</strong>, help us <strong>communicate</strong>, and make our lives more <strong>comfortable</strong>. Some devices help people who have different abilities, like hearing aids and screen readers, so everyone can take part in society.<br><button class="speak-btn" onclick="speakEl('i1-5',this)">🔊 Read to me</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-drag"><span class="icon">🎯</span><div><h2>Sort It!</h2><small>Drag each device into the correct group</small></div></div>
+    <div class="card-body">
+      <div class="drag-instruction">☝️ Drag each device into the correct box — <em>Good for Society</em> or <em>Could Cause Problems</em></div>
+      <div class="drag-bank" id="drag-bank-1">
+        <div class="drag-item" draggable="true" data-correct="good">🚨 Fire Alarm</div>
+        <div class="drag-item" draggable="true" data-correct="good">🦻 Hearing Aid</div>
+        <div class="drag-item" draggable="true" data-correct="bad">🔉 Very Loud Music</div>
+        <div class="drag-item" draggable="true" data-correct="good">🚦 Traffic Light</div>
+        <div class="drag-item" draggable="true" data-correct="bad">📵 Phone in Class</div>
+        <div class="drag-item" draggable="true" data-correct="good">🚑 Ambulance Siren</div>
+        <div class="drag-item" draggable="true" data-correct="good">🏥 Ultrasound Scanner</div>
+        <div class="drag-item" draggable="true" data-correct="bad">😵 Blinding Headlights</div>
+      </div>
+      <div class="drag-cols">
+        <div><div class="drop-zone dz-left" data-zone="good"><h4>✅ Good for Society</h4></div></div>
+        <div><div class="drop-zone dz-right" data-zone="bad"><h4>⚠️ Could Cause Problems</h4></div></div>
+      </div>
+      <button class="reset-drag" onclick="resetDrag(1)">↩ Reset</button>
+      <button class="check-btn" onclick="checkDrag(1)">Check My Sorting!</button>
+      <div class="drag-feedback" id="drag-feedback-1"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-blank"><span class="icon">✏️</span><div><h2>Fill in the Blanks</h2><small>Use what you read above to fill in each answer</small></div></div>
+    <div class="card-body">
+      <div class="fib-list">
+        <div class="fib-item"><label for="fib1-1">1. __________ is all of us — every person in your city, your country, and the world.</label><input type="text" id="fib1-1" data-answer="society" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint1-1">💡 Hint: Look at the first paragraph in Learn It</div></div>
+        <div class="fib-item"><label for="fib1-2">2. Hospitals use bright __________ during surgery so doctors can see clearly.</label><input type="text" id="fib1-2" data-answer="lights" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint1-2">💡 Hint: Look at the "Devices That Use Light" box</div></div>
+        <div class="fib-item"><label for="fib1-3">3. Doctors use __________ machines to look inside the body using sound.</label><input type="text" id="fib1-3" data-answer="ultrasound" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint1-3">💡 Hint: Look at the "Devices That Use Sound" box</div></div>
+        <div class="fib-item"><label for="fib1-4">4. Smartphones use light to show us the screen and __________ to let us talk and hear music.</label><input type="text" id="fib1-4" data-answer="sound" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint1-4">💡 Hint: Look at the "Devices That Use Both" box</div></div>
+        <div class="fib-item"><label for="fib1-5">5. __________ aids use sound technology to help people who have trouble hearing.</label><input type="text" id="fib1-5" data-answer="hearing" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint1-5">💡 Hint: Look at the "Safety Devices" box</div></div>
+      </div>
+      <button class="submit-btn" onclick="checkFib(1)">Check My Answers!</button>
+      <div class="score-bar" id="fib-score-1"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-quiz"><span class="icon">🏆</span><div><h2>Quiz Time!</h2><small>Choose the best answer for each question</small></div></div>
+    <div class="card-body">
+      <div class="quiz-list">
+        <div class="quiz-q"><p>1. What does the word society mean?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>A type of science experiment</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>All of us — every person in a city, country, and world</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>A device that uses light</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>A type of loud sound</div></div></div>
+        <div class="quiz-q"><p>2. Which device uses sound to warn people about danger?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>A lighthouse</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">B</span>A traffic light</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">C</span>A fire alarm</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>A television</div></div></div>
+        <div class="quiz-q"><p>3. Which device uses BOTH light and sound?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>A lighthouse</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">B</span>A radio</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">C</span>A smartphone</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>A street light</div></div></div>
+        <div class="quiz-q"><p>4. How do hearing aids help society?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>They make rooms brighter</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>They help people who have trouble hearing take part in society</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>They warn drivers at intersections</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>They look inside the body</div></div></div>
+        <div class="quiz-q"><p>5. Why do ambulances use both flashing lights and a loud siren?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>To look pretty on the road</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">B</span>Because one of them is broken</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">C</span>So other drivers can see and hear them and move out of the way</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>To scare people on the sidewalk</div></div></div>
+      </div>
+      <button class="quiz-submit" onclick="submitQuiz(1)">Submit Quiz!</button>
+      <div class="score-bar" id="quiz-score-1"></div>
+    </div>
+  </div>
+
+  <div class="unit-nav"><div><div style="font-size:1.1rem;">Unit C1.1</div><span>How Devices Affect Society</span></div><div class="nav-btns"><button onclick="showUnit(2)">Next Unit →</button></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     UNIT 2 · C1.2 · Environment
+═══════════════════════════════════════════════ -->
+
+<div id="unit-2" class="unit-section" style="display:none;">
+
+  <div class="card">
+    <div class="card-header ch-learn"><span class="icon">📖</span><div><h2>Learn It</h2><small>C1.2 · Impacts of Light and Sound Technology on the Environment</small></div></div>
+    <div class="card-body">
+      <div class="learn-intro" id="i2-0">Light and sound from our devices can cause problems for the <strong>environment</strong> — the natural world around us. When technology makes too much light or sound, it can harm animals, plants, and people. It can also waste energy. Learning about these problems helps us make better choices.<br><button class="speak-btn" onclick="speakEl('i2-0',this)">🔊 Read to me</button></div>
+      <div class="learn-grid">
+        <div class="learn-tile lt-a" id="i2-1"><div class="tile-icon">🌃</div><h3>Light Pollution</h3><p>Cities glow at night because of street lights and signs. This extra light is called <strong>light pollution</strong>. It confuses <strong>nocturnal animals</strong> — animals that are active at night. Birds, sea turtles, and insects can get lost because of too much artificial light.</p><button class="speak-btn" onclick="speakEl('i2-1',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-b" id="i2-2"><div class="tile-icon">🔉</div><h3>Noise Pollution</h3><p>Loud machines, traffic, and music create <strong>noise pollution</strong>. This can hurt the hearing of animals and people. Whales and dolphins use sound to communicate. Loud boat engines can make it very hard for them to find each other in the ocean.</p><button class="speak-btn" onclick="speakEl('i2-2',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-c" id="i2-3"><div class="tile-icon">⚡</div><h3>Wasting Energy</h3><p>Some light bulbs and speakers use a lot of energy. Leaving lights and speakers on when no one is using them wastes energy. Wasting energy is bad for the environment because it uses up resources and can release pollution into the air.</p><button class="speak-btn" onclick="speakEl('i2-3',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-d" id="i2-4"><div class="tile-icon">🌿</div><h3>Solutions That Help</h3><p>We can help the environment! <strong>Motion-sensor lights</strong> only turn on when needed. <strong>Noise barriers</strong> beside highways block sound from reaching homes and forests. Turning off lights and keeping music at a low volume helps too.</p><button class="speak-btn" onclick="speakEl('i2-4',this)">🔊 Read to me</button></div>
+      </div>
+      <div class="learn-summary" id="i2-5"><strong>Remember:</strong> Every time we use a device that makes light or sound, we can think about the environment. Light pollution harms nocturnal animals. Noise pollution harms wildlife and people. Small choices — like turning off lights or lowering music — can add up to make a big difference.<br><button class="speak-btn" onclick="speakEl('i2-5',this)">🔊 Read to me</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-drag"><span class="icon">🎯</span><div><h2>Sort It!</h2><small>Drag each item into the correct group</small></div></div>
+    <div class="card-body">
+      <div class="drag-instruction">☝️ Drag each item into the correct box — <em>Harms the Environment</em> or <em>Helps the Environment</em></div>
+      <div class="drag-bank" id="drag-bank-2">
+        <div class="drag-item" draggable="true" data-correct="harms">🌃 Light Pollution</div>
+        <div class="drag-item" draggable="true" data-correct="helps">🔇 Noise Barriers</div>
+        <div class="drag-item" draggable="true" data-correct="harms">🐢 Sea Turtles Getting Lost</div>
+        <div class="drag-item" draggable="true" data-correct="helps">💡 Motion-Sensor Lights</div>
+        <div class="drag-item" draggable="true" data-correct="harms">🐋 Boat Noise Hurting Whales</div>
+        <div class="drag-item" draggable="true" data-correct="helps">🔌 Turning Off Unused Lights</div>
+        <div class="drag-item" draggable="true" data-correct="harms">🚗 Loud Traffic Noise</div>
+        <div class="drag-item" draggable="true" data-correct="helps">🌿 LED Street Lights</div>
+      </div>
+      <div class="drag-cols">
+        <div><div class="drop-zone dz-right" data-zone="harms"><h4>⚠️ Harms the Environment</h4></div></div>
+        <div><div class="drop-zone dz-left" data-zone="helps"><h4>✅ Helps the Environment</h4></div></div>
+      </div>
+      <button class="reset-drag" onclick="resetDrag(2)">↩ Reset</button>
+      <button class="check-btn" onclick="checkDrag(2)">Check My Sorting!</button>
+      <div class="drag-feedback" id="drag-feedback-2"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-blank"><span class="icon">✏️</span><div><h2>Fill in the Blanks</h2><small>Use what you read above to fill in each answer</small></div></div>
+    <div class="card-body">
+      <div class="fib-list">
+        <div class="fib-item"><label for="fib2-1">1. When cities glow too much at night, it is called light __________.</label><input type="text" id="fib2-1" data-answer="pollution" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint2-1">💡 Hint: Look at the "Light Pollution" box</div></div>
+        <div class="fib-item"><label for="fib2-2">2. Animals that are active at night are called __________ animals.</label><input type="text" id="fib2-2" data-answer="nocturnal" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint2-2">💡 Hint: Look at the "Light Pollution" box</div></div>
+        <div class="fib-item"><label for="fib2-3">3. Loud machines and traffic create noise __________.</label><input type="text" id="fib2-3" data-answer="pollution" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint2-3">💡 Hint: Look at the "Noise Pollution" box</div></div>
+        <div class="fib-item"><label for="fib2-4">4. __________ barriers beside highways block sound from reaching homes and forests.</label><input type="text" id="fib2-4" data-answer="noise" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint2-4">💡 Hint: Look at the "Solutions That Help" box</div></div>
+        <div class="fib-item"><label for="fib2-5">5. Motion-sensor lights only turn on when __________.</label><input type="text" id="fib2-5" data-answer="needed" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint2-5">💡 Hint: Look at the "Solutions That Help" box</div></div>
+      </div>
+      <button class="submit-btn" onclick="checkFib(2)">Check My Answers!</button>
+      <div class="score-bar" id="fib-score-2"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-quiz"><span class="icon">🏆</span><div><h2>Quiz Time!</h2><small>Choose the best answer for each question</small></div></div>
+    <div class="card-body">
+      <div class="quiz-list">
+        <div class="quiz-q"><p>1. What is light pollution?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>A type of cleaning product</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>Too much artificial light in the environment at night</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>A broken light bulb</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>Sunlight through a window</div></div></div>
+        <div class="quiz-q"><p>2. Which animals are harmed by too much light at night?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>Animals that sleep at night</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>Nocturnal animals that are active at night</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>Animals that live in the ocean</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>Animals that do not have eyes</div></div></div>
+        <div class="quiz-q"><p>3. How does noise pollution affect whales and dolphins?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>It makes them grow larger</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">B</span>It keeps them awake at night</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">C</span>It makes it hard for them to communicate using sound</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>It helps them find food faster</div></div></div>
+        <div class="quiz-q"><p>4. What is one way to reduce light pollution?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>Use brighter street lights</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>Use motion-sensor lights that only turn on when needed</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>Leave all lights on all night</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>Paint windows black</div></div></div>
+        <div class="quiz-q"><p>5. Why is wasting energy from lights bad for the environment?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>It makes rooms too bright</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">B</span>It costs too much money</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">C</span>It uses up resources and can release pollution into the air</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>It makes sounds louder</div></div></div>
+      </div>
+      <button class="quiz-submit" onclick="submitQuiz(2)">Submit Quiz!</button>
+      <div class="score-bar" id="quiz-score-2"></div>
+    </div>
+  </div>
+
+  <div class="unit-nav"><div><div style="font-size:1.1rem;">Unit C1.2</div><span>Impacts on the Environment</span></div><div class="nav-btns"><button onclick="showUnit(1)">← Prev Unit</button><button onclick="showUnit(3)">Next Unit →</button></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     UNIT 3 · C2.1 · Natural and Artificial Light Sources
+═══════════════════════════════════════════════ -->
+
+<div id="unit-3" class="unit-section" style="display:none;">
+
+  <div class="card">
+    <div class="card-header ch-learn"><span class="icon">📖</span><div><h2>Learn It</h2><small>C2.1 · Natural and Artificial Light Sources</small></div></div>
+    <div class="card-body">
+      <div class="learn-intro" id="i3-0">Light comes from many different places. Some light comes from nature — we call these <strong>natural light sources</strong>. Other light is made by people using electricity or fire — we call these <strong>artificial light sources</strong>. Learning to tell the difference helps us understand the world around us.<br><button class="speak-btn" onclick="speakEl('i3-0',this)">🔊 Read to me</button></div>
+      <div class="learn-grid">
+        <div class="learn-tile lt-a" id="i3-1"><div class="tile-icon">☀️</div><h3>The Sun — Our Biggest Natural Source</h3><p>The sun is the biggest and most important <strong>natural</strong> light source on Earth. It gives us warmth and light every day. Without the sun, plants could not grow and Earth would be cold and dark.</p><button class="speak-btn" onclick="speakEl('i3-1',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-b" id="i3-2"><div class="tile-icon">🌟</div><h3>Other Natural Light Sources</h3><p>Stars give off light just like our sun, but they are very <strong>far</strong> away. Lightning flashes bright light during storms. Some living things make their own light — this is called <strong>bioluminescence</strong>. Fireflies and some deep-sea fish can glow!</p><button class="speak-btn" onclick="speakEl('i3-2',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-c" id="i3-3"><div class="tile-icon">💡</div><h3>Artificial Light — Using Electricity</h3><p>People make light using electricity. Light bulbs, lamps, phone screens, neon signs, and computer monitors are all <strong>artificial</strong> light sources. They help us see when the sun goes down. Without electricity, none of these would work.</p><button class="speak-btn" onclick="speakEl('i3-3',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-d" id="i3-4"><div class="tile-icon">🔥</div><h3>Artificial Light — Using Fire</h3><p>Fire is an artificial light source that people make on purpose. Candles, campfires, and matches all produce light by burning. Fire was the very first artificial light source used by humans, long before electricity was invented.</p><button class="speak-btn" onclick="speakEl('i3-4',this)">🔊 Read to me</button></div>
+      </div>
+      <div class="learn-summary" id="i3-5"><strong>Remember:</strong> Natural light sources are found in nature and do not need electricity — like the sun, stars, lightning, and fireflies. Artificial light sources are made by people, using electricity or fire — like light bulbs, phone screens, and candles.<br><button class="speak-btn" onclick="speakEl('i3-5',this)">🔊 Read to me</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-drag"><span class="icon">🎯</span><div><h2>Sort It!</h2><small>Drag each light source into the correct group</small></div></div>
+    <div class="card-body">
+      <div class="drag-instruction">☝️ Drag each item into the correct box — <em>Natural Source</em> or <em>Artificial Source</em></div>
+      <div class="drag-bank" id="drag-bank-3">
+        <div class="drag-item" draggable="true" data-correct="natural">☀️ The Sun</div>
+        <div class="drag-item" draggable="true" data-correct="artificial">💡 Light Bulb</div>
+        <div class="drag-item" draggable="true" data-correct="natural">⚡ Lightning</div>
+        <div class="drag-item" draggable="true" data-correct="artificial">🕯️ Candle</div>
+        <div class="drag-item" draggable="true" data-correct="natural">🪲 Firefly</div>
+        <div class="drag-item" draggable="true" data-correct="artificial">📱 Phone Screen</div>
+        <div class="drag-item" draggable="true" data-correct="natural">⭐ Stars</div>
+        <div class="drag-item" draggable="true" data-correct="artificial">🔦 Flashlight</div>
+      </div>
+      <div class="drag-cols">
+        <div><div class="drop-zone dz-left" data-zone="natural"><h4>🌿 Natural Source</h4></div></div>
+        <div><div class="drop-zone dz-right" data-zone="artificial"><h4>🔧 Artificial Source</h4></div></div>
+      </div>
+      <button class="reset-drag" onclick="resetDrag(3)">↩ Reset</button>
+      <button class="check-btn" onclick="checkDrag(3)">Check My Sorting!</button>
+      <div class="drag-feedback" id="drag-feedback-3"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-blank"><span class="icon">✏️</span><div><h2>Fill in the Blanks</h2><small>Use what you read above to fill in each answer</small></div></div>
+    <div class="card-body">
+      <div class="fib-list">
+        <div class="fib-item"><label for="fib3-1">1. The sun is the biggest and most important __________ light source on Earth.</label><input type="text" id="fib3-1" data-answer="natural" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint3-1">💡 Hint: Look at the "The Sun" box</div></div>
+        <div class="fib-item"><label for="fib3-2">2. Light sources made by people are called __________ light sources.</label><input type="text" id="fib3-2" data-answer="artificial" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint3-2">💡 Hint: Look at the "Artificial Light" boxes</div></div>
+        <div class="fib-item"><label for="fib3-3">3. When living things like fireflies make their own light, it is called __________.</label><input type="text" id="fib3-3" data-answer="bioluminescence" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint3-3">💡 Hint: Look at the "Other Natural Light Sources" box</div></div>
+        <div class="fib-item"><label for="fib3-4">4. __________ was the very first artificial light source used by humans.</label><input type="text" id="fib3-4" data-answer="fire" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint3-4">💡 Hint: Look at the "Artificial Light — Using Fire" box</div></div>
+        <div class="fib-item"><label for="fib3-5">5. Stars give off light just like the sun, but they are very __________ away.</label><input type="text" id="fib3-5" data-answer="far" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint3-5">💡 Hint: Look at the "Other Natural Light Sources" box</div></div>
+      </div>
+      <button class="submit-btn" onclick="checkFib(3)">Check My Answers!</button>
+      <div class="score-bar" id="fib-score-3"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-quiz"><span class="icon">🏆</span><div><h2>Quiz Time!</h2><small>Choose the best answer for each question</small></div></div>
+    <div class="card-body">
+      <div class="quiz-list">
+        <div class="quiz-q"><p>1. What is the most important natural light source on Earth?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>A light bulb</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>The sun</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>A campfire</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>The moon</div></div></div>
+        <div class="quiz-q"><p>2. What does bioluminescence mean?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>Using electricity to make light</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>When living things make their own light</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>Light that travels in straight lines</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>Light pollution in cities</div></div></div>
+        <div class="quiz-q"><p>3. Which of these is an artificial light source?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>A firefly</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">B</span>Lightning</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">C</span>A light bulb</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>The sun</div></div></div>
+        <div class="quiz-q"><p>4. What do natural light sources NOT need?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>Heat</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>Electricity</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>Air</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>Water</div></div></div>
+        <div class="quiz-q"><p>5. Which of these is a natural light source?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>A neon sign</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">B</span>A phone screen</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">C</span>Lightning</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>A candle</div></div></div>
+      </div>
+      <button class="quiz-submit" onclick="submitQuiz(3)">Submit Quiz!</button>
+      <div class="score-bar" id="quiz-score-3"></div>
+    </div>
+  </div>
+
+  <div class="unit-nav"><div><div style="font-size:1.1rem;">Unit C2.1</div><span>Natural and Artificial Light Sources</span></div><div class="nav-btns"><button onclick="showUnit(2)">← Prev Unit</button><button onclick="showUnit(4)">Next Unit →</button></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     UNIT 4 · C2.2 · Emit vs Reflect
+═══════════════════════════════════════════════ -->
+
+<div id="unit-4" class="unit-section" style="display:none;">
+
+  <div class="card">
+    <div class="card-header ch-learn"><span class="icon">📖</span><div><h2>Learn It</h2><small>C2.2 · Objects That Emit Light vs. Objects That Reflect Light</small></div></div>
+    <div class="card-body">
+      <div class="learn-intro" id="i4-0">Some objects <strong>make their own light</strong> — we say they <strong>emit</strong> light. Other objects do not make light at all. They only send back light that hits them from another source — we say they <strong>reflect</strong> light. Understanding the difference helps us understand how we see the world.<br><button class="speak-btn" onclick="speakEl('i4-0',this)">🔊 Read to me</button></div>
+      <div class="learn-grid">
+        <div class="learn-tile lt-a" id="i4-1"><div class="tile-icon">☀️</div><h3>Objects That Emit Light</h3><p>Objects that <strong>emit</strong> light make their own light energy. The sun, stars, fire, light bulbs, and fireflies all emit light. They do not need another light source to be seen in the dark — they make the light themselves.</p><button class="speak-btn" onclick="speakEl('i4-1',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-b" id="i4-2"><div class="tile-icon">🌕</div><h3>Objects That Reflect Light</h3><p>The moon does not make its own light. It <strong>reflects</strong> light from the sun. Mirrors, white paper, and shiny metal also reflect light. At night, cats' eyes seem to glow — but they are really just reflecting light from headlights or streetlights.</p><button class="speak-btn" onclick="speakEl('i4-2',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-c" id="i4-3"><div class="tile-icon">👁️</div><h3>How We See Objects</h3><p>We can only see objects because of light. When light hits an object and bounces back to our <strong>eyes</strong>, we see it. Without any light source, everything would look completely dark and we would see nothing at all.</p><button class="speak-btn" onclick="speakEl('i4-3',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-d" id="i4-4"><div class="tile-icon">🦺</div><h3>Why It Matters for Safety</h3><p>Reflective strips on clothing and backpacks help drivers see people in the dark. Road signs reflect headlights so drivers can read them at night. Knowing whether something emits or reflects light is very important for keeping people safe.</p><button class="speak-btn" onclick="speakEl('i4-4',this)">🔊 Read to me</button></div>
+      </div>
+      <div class="learn-summary" id="i4-5"><strong>Remember:</strong> Objects that emit light make their own light energy — like the sun, stars, and light bulbs. Objects that reflect light only bounce light from another source back to our eyes — like the moon and mirrors. The sun emits light; the moon reflects it.<br><button class="speak-btn" onclick="speakEl('i4-5',this)">🔊 Read to me</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-drag"><span class="icon">🎯</span><div><h2>Sort It!</h2><small>Drag each object into the correct group</small></div></div>
+    <div class="card-body">
+      <div class="drag-instruction">☝️ Drag each object into the correct box — <em>Emits Light</em> or <em>Reflects Light</em></div>
+      <div class="drag-bank" id="drag-bank-4">
+        <div class="drag-item" draggable="true" data-correct="emits">☀️ The Sun</div>
+        <div class="drag-item" draggable="true" data-correct="reflects">🌕 The Moon</div>
+        <div class="drag-item" draggable="true" data-correct="emits">💡 Light Bulb</div>
+        <div class="drag-item" draggable="true" data-correct="reflects">🪞 Mirror</div>
+        <div class="drag-item" draggable="true" data-correct="emits">🪲 Firefly</div>
+        <div class="drag-item" draggable="true" data-correct="reflects">📄 White Paper</div>
+        <div class="drag-item" draggable="true" data-correct="emits">🔥 Campfire</div>
+        <div class="drag-item" draggable="true" data-correct="reflects">🛣️ Road Sign</div>
+      </div>
+      <div class="drag-cols">
+        <div><div class="drop-zone dz-left" data-zone="emits"><h4>✨ Emits Light</h4></div></div>
+        <div><div class="drop-zone dz-right" data-zone="reflects"><h4>🔄 Reflects Light</h4></div></div>
+      </div>
+      <button class="reset-drag" onclick="resetDrag(4)">↩ Reset</button>
+      <button class="check-btn" onclick="checkDrag(4)">Check My Sorting!</button>
+      <div class="drag-feedback" id="drag-feedback-4"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-blank"><span class="icon">✏️</span><div><h2>Fill in the Blanks</h2><small>Use what you read above to fill in each answer</small></div></div>
+    <div class="card-body">
+      <div class="fib-list">
+        <div class="fib-item"><label for="fib4-1">1. Objects that make their own light energy are said to __________ light.</label><input type="text" id="fib4-1" data-answer="emit" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint4-1">💡 Hint: Look at the first paragraph</div></div>
+        <div class="fib-item"><label for="fib4-2">2. Objects that send back light from another source are said to __________ light.</label><input type="text" id="fib4-2" data-answer="reflect" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint4-2">💡 Hint: Look at the first paragraph</div></div>
+        <div class="fib-item"><label for="fib4-3">3. The __________ does not make its own light — it reflects light from the sun.</label><input type="text" id="fib4-3" data-answer="moon" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint4-3">💡 Hint: Look at the "Objects That Reflect Light" box</div></div>
+        <div class="fib-item"><label for="fib4-4">4. Reflective strips on clothing help drivers __________ people in the dark.</label><input type="text" id="fib4-4" data-answer="see" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint4-4">💡 Hint: Look at the "Why It Matters for Safety" box</div></div>
+        <div class="fib-item"><label for="fib4-5">5. We can only see objects because light bounces back to our __________.</label><input type="text" id="fib4-5" data-answer="eyes" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint4-5">💡 Hint: Look at the "How We See Objects" box</div></div>
+      </div>
+      <button class="submit-btn" onclick="checkFib(4)">Check My Answers!</button>
+      <div class="score-bar" id="fib-score-4"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-quiz"><span class="icon">🏆</span><div><h2>Quiz Time!</h2><small>Choose the best answer for each question</small></div></div>
+    <div class="card-body">
+      <div class="quiz-list">
+        <div class="quiz-q"><p>1. What does it mean when we say an object emits light?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>It bounces light back from another source</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>It makes its own light energy</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>It absorbs all light that hits it</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>It blocks all light</div></div></div>
+        <div class="quiz-q"><p>2. Which of these reflects light rather than emitting it?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>The sun</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>The moon</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>A firefly</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>A campfire</div></div></div>
+        <div class="quiz-q"><p>3. What are cats' eyes doing when they appear to glow at night?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>Making their own light like a firefly</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>Reflecting light from headlights or streetlights</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>Absorbing heat from the sun</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>Bending light like a prism</div></div></div>
+        <div class="quiz-q"><p>4. Why are reflective strips on backpacks useful?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>They make backpacks lighter to carry</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>They help drivers see people in the dark</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>They keep the backpack warm</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>They make colours look brighter in daylight</div></div></div>
+        <div class="quiz-q"><p>5. Which of these emits light?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>White paper</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">B</span>A mirror</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">C</span>A campfire</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>A road sign</div></div></div>
+      </div>
+      <button class="quiz-submit" onclick="submitQuiz(4)">Submit Quiz!</button>
+      <div class="score-bar" id="quiz-score-4"></div>
+    </div>
+  </div>
+
+  <div class="unit-nav"><div><div style="font-size:1.1rem;">Unit C2.2</div><span>Emit vs. Reflect Light</span></div><div class="nav-btns"><button onclick="showUnit(3)">← Prev Unit</button><button onclick="showUnit(5)">Next Unit →</button></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     UNIT 5 · C2.3 · Properties of Light
+═══════════════════════════════════════════════ -->
+
+<div id="unit-5" class="unit-section" style="display:none;">
+
+  <div class="card">
+    <div class="card-header ch-learn"><span class="icon">📖</span><div><h2>Learn It</h2><small>C2.3 · Properties of Light</small></div></div>
+    <div class="card-body">
+      <div class="learn-intro" id="i5-0">Light behaves in interesting ways! Scientists have discovered several <strong>properties of light</strong> — things that describe how light moves and what happens when it hits different objects. Understanding these properties helps explain shadows, mirrors, rainbows, and much more.<br><button class="speak-btn" onclick="speakEl('i5-0',this)">🔊 Read to me</button></div>
+      <div class="learn-grid">
+        <div class="learn-tile lt-a" id="i5-1"><div class="tile-icon">➡️</div><h3>Light Travels in a Straight Path</h3><p>Light always moves in <strong>straight</strong> lines. You can see this when sunlight shines through a window — it makes a straight beam. Because light travels straight, opaque objects block it and create <strong>shadows</strong> behind them.</p><button class="speak-btn" onclick="speakEl('i5-1',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-b" id="i5-2"><div class="tile-icon">⬛</div><h3>Light Can Be Absorbed</h3><p>Dark-coloured objects <strong>absorb</strong> light. When light is absorbed, it is soaked up and turned into heat energy. That is why dark clothing feels warmer in the sun. Black objects absorb the most light.</p><button class="speak-btn" onclick="speakEl('i5-2',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-c" id="i5-3"><div class="tile-icon">🪞</div><h3>Light Can Be Reflected</h3><p>Shiny and light-coloured surfaces <strong>reflect</strong> light — they bounce it back. Mirrors are excellent reflectors. White objects reflect most of the light that hits them, which is why they do not feel as warm in the sun as dark objects.</p><button class="speak-btn" onclick="speakEl('i5-3',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-d" id="i5-4"><div class="tile-icon">🌊</div><h3>Light Can Be Refracted</h3><p>When light moves from one material into another — like from air into water — it <strong>bends</strong>. This bending is called <strong>refraction</strong>. A pencil placed in a glass of water looks bent because the light refracts as it moves from water back to air.</p><button class="speak-btn" onclick="speakEl('i5-4',this)">🔊 Read to me</button></div>
+      </div>
+      <div class="learn-summary" id="i5-5"><strong>Remember:</strong> The four key properties of light are: it travels in a <strong>straight path</strong>, it can be <strong>absorbed</strong> (soaked up), it can be <strong>reflected</strong> (bounced back), and it can be <strong>refracted</strong> (bent). These properties explain many things we see every day!<br><button class="speak-btn" onclick="speakEl('i5-5',this)">🔊 Read to me</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-drag"><span class="icon">🎯</span><div><h2>Sort It!</h2><small>Drag each example into the correct group</small></div></div>
+    <div class="card-body">
+      <div class="drag-instruction">☝️ Drag each example into the correct box — <em>Light Is Absorbed</em> or <em>Light Is Reflected</em></div>
+      <div class="drag-bank" id="drag-bank-5">
+        <div class="drag-item" draggable="true" data-correct="absorbed">⬛ Black shirt gets warm in sun</div>
+        <div class="drag-item" draggable="true" data-correct="reflected">🪞 Mirror bounces light back</div>
+        <div class="drag-item" draggable="true" data-correct="absorbed">🌑 Dark pavement gets hot</div>
+        <div class="drag-item" draggable="true" data-correct="reflected">❄️ Snow looks very bright</div>
+        <div class="drag-item" draggable="true" data-correct="absorbed">🌿 Dark soil warms up fast</div>
+        <div class="drag-item" draggable="true" data-correct="reflected">🏠 White walls look bright</div>
+        <div class="drag-item" draggable="true" data-correct="absorbed">🖤 Black car gets very hot</div>
+        <div class="drag-item" draggable="true" data-correct="reflected">🛖 Shiny metal roof glints</div>
+      </div>
+      <div class="drag-cols">
+        <div><div class="drop-zone dz-right" data-zone="absorbed"><h4>⬛ Light Is Absorbed</h4></div></div>
+        <div><div class="drop-zone dz-left" data-zone="reflected"><h4>🪞 Light Is Reflected</h4></div></div>
+      </div>
+      <button class="reset-drag" onclick="resetDrag(5)">↩ Reset</button>
+      <button class="check-btn" onclick="checkDrag(5)">Check My Sorting!</button>
+      <div class="drag-feedback" id="drag-feedback-5"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-blank"><span class="icon">✏️</span><div><h2>Fill in the Blanks</h2><small>Use what you read above to fill in each answer</small></div></div>
+    <div class="card-body">
+      <div class="fib-list">
+        <div class="fib-item"><label for="fib5-1">1. Light always travels in __________ lines.</label><input type="text" id="fib5-1" data-answer="straight" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint5-1">💡 Hint: Look at the "Straight Path" box</div></div>
+        <div class="fib-item"><label for="fib5-2">2. Dark objects __________ light and turn it into heat energy.</label><input type="text" id="fib5-2" data-answer="absorb" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint5-2">💡 Hint: Look at the "Light Can Be Absorbed" box</div></div>
+        <div class="fib-item"><label for="fib5-3">3. Shiny surfaces __________ light by bouncing it back.</label><input type="text" id="fib5-3" data-answer="reflect" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint5-3">💡 Hint: Look at the "Light Can Be Reflected" box</div></div>
+        <div class="fib-item"><label for="fib5-4">4. When light bends as it moves from water to air, this is called __________.</label><input type="text" id="fib5-4" data-answer="refraction" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint5-4">💡 Hint: Look at the "Light Can Be Refracted" box</div></div>
+        <div class="fib-item"><label for="fib5-5">5. Because light travels in straight lines, opaque objects block it and create __________ behind them.</label><input type="text" id="fib5-5" data-answer="shadows" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint5-5">💡 Hint: Look at the "Straight Path" box</div></div>
+      </div>
+      <button class="submit-btn" onclick="checkFib(5)">Check My Answers!</button>
+      <div class="score-bar" id="fib-score-5"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-quiz"><span class="icon">🏆</span><div><h2>Quiz Time!</h2><small>Choose the best answer for each question</small></div></div>
+    <div class="card-body">
+      <div class="quiz-list">
+        <div class="quiz-q"><p>1. What does it mean when light is refracted?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>It is soaked up and turned into heat</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>It bends when moving from one material to another</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>It bounces back off a shiny surface</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>It travels in a straight line</div></div></div>
+        <div class="quiz-q"><p>2. Why does dark clothing feel warmer in the sun than light clothing?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>It reflects more sunlight</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>Dark colours absorb light and turn it into heat</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>It bends the sunlight toward the body</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>It blocks all the sunlight from passing through</div></div></div>
+        <div class="quiz-q"><p>3. What proves that light travels in a straight line?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>Rainbows form in the sky</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>Opaque objects create shadows behind them</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>Mirrors bounce light back at us</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>A pencil in water looks bent</div></div></div>
+        <div class="quiz-q"><p>4. Which surface is the best reflector of light?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>Dark pavement</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>A mirror</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>A black shirt</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>Dark soil</div></div></div>
+        <div class="quiz-q"><p>5. A pencil in a glass of water looks bent because of...</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>Absorption</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">B</span>Reflection</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">C</span>Refraction</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>The pencil actually bending</div></div></div>
+      </div>
+      <button class="quiz-submit" onclick="submitQuiz(5)">Submit Quiz!</button>
+      <div class="score-bar" id="quiz-score-5"></div>
+    </div>
+  </div>
+
+  <div class="unit-nav"><div><div style="font-size:1.1rem;">Unit C2.3</div><span>Properties of Light</span></div><div class="nav-btns"><button onclick="showUnit(4)">← Prev Unit</button><button onclick="showUnit(6)">Next Unit →</button></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     UNIT 6 · C2.4 · Properties of Sound
+═══════════════════════════════════════════════ -->
+
+<div id="unit-6" class="unit-section" style="display:none;">
+
+  <div class="card">
+    <div class="card-header ch-learn"><span class="icon">📖</span><div><h2>Learn It</h2><small>C2.4 · Properties of Sound</small></div></div>
+    <div class="card-body">
+      <div class="learn-intro" id="i6-0">Sound is a type of energy. It travels as a <strong>wave</strong> — like ripples spreading out in water. Sound needs something to travel through, which we call a <strong>medium</strong>. Sound has several interesting properties that help us understand how it behaves in our world.<br><button class="speak-btn" onclick="speakEl('i6-0',this)">🔊 Read to me</button></div>
+      <div class="learn-grid">
+        <div class="learn-tile lt-a" id="i6-1"><div class="tile-icon">〰️</div><h3>Sound Travels as a Wave</h3><p>When an object vibrates, it pushes the air back and forth, making <strong>sound waves</strong>. These waves travel outward in all directions. Sound can travel through air, water, and even solid objects like walls or the ground.</p><button class="speak-btn" onclick="speakEl('i6-1',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-b" id="i6-2"><div class="tile-icon">🚀</div><h3>Sound Needs a Medium</h3><p>Sound cannot travel through empty space — called a <strong>vacuum</strong>. In outer space there is no air, so there is no sound. This is why explosions in space movies are not accurate — you would not hear a thing out there!</p><button class="speak-btn" onclick="speakEl('i6-2',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-c" id="i6-3"><div class="tile-icon">🛋️</div><h3>Sound Can Be Absorbed</h3><p>Soft materials like carpet, curtains, foam, and cushions <strong>absorb</strong> sound. They soak up the sound waves so less sound bounces around. Recording studios use soft materials on walls to prevent echo and keep sound clear.</p><button class="speak-btn" onclick="speakEl('i6-3',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-d" id="i6-4"><div class="tile-icon">🏔️</div><h3>Sound Can Be Reflected</h3><p>Hard, smooth surfaces <strong>reflect</strong> sound back. When sound reflects back to you, you hear an <strong>echo</strong>. You might hear an echo when you shout in a large empty room or near a cliff face. The reflected sound reaches your ears after the original sound.</p><button class="speak-btn" onclick="speakEl('i6-4',this)">🔊 Read to me</button></div>
+      </div>
+      <div class="learn-summary" id="i6-5"><strong>Remember:</strong> Sound is a wave that needs a medium (like air, water, or a solid) to travel through. Soft materials absorb sound; hard surfaces reflect it and cause echoes. Sound cannot travel through a vacuum — like outer space.<br><button class="speak-btn" onclick="speakEl('i6-5',this)">🔊 Read to me</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-drag"><span class="icon">🎯</span><div><h2>Sort It!</h2><small>Drag each material into the correct group</small></div></div>
+    <div class="card-body">
+      <div class="drag-instruction">☝️ Drag each material into the correct box — <em>Absorbs Sound</em> or <em>Reflects Sound</em></div>
+      <div class="drag-bank" id="drag-bank-6">
+        <div class="drag-item" draggable="true" data-correct="absorbs">🛋️ Soft couch cushion</div>
+        <div class="drag-item" draggable="true" data-correct="reflects">🧱 Brick wall</div>
+        <div class="drag-item" draggable="true" data-correct="absorbs">🪑 Carpet on floor</div>
+        <div class="drag-item" draggable="true" data-correct="reflects">🏔️ Rocky cliff face</div>
+        <div class="drag-item" draggable="true" data-correct="absorbs">🎭 Thick curtains</div>
+        <div class="drag-item" draggable="true" data-correct="reflects">🪟 Glass window</div>
+        <div class="drag-item" draggable="true" data-correct="absorbs">🛏️ Foam mattress</div>
+        <div class="drag-item" draggable="true" data-correct="reflects">🏛️ Empty stone room</div>
+      </div>
+      <div class="drag-cols">
+        <div><div class="drop-zone dz-left" data-zone="absorbs"><h4>🔇 Absorbs Sound</h4></div></div>
+        <div><div class="drop-zone dz-right" data-zone="reflects"><h4>📢 Reflects Sound</h4></div></div>
+      </div>
+      <button class="reset-drag" onclick="resetDrag(6)">↩ Reset</button>
+      <button class="check-btn" onclick="checkDrag(6)">Check My Sorting!</button>
+      <div class="drag-feedback" id="drag-feedback-6"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-blank"><span class="icon">✏️</span><div><h2>Fill in the Blanks</h2><small>Use what you read above to fill in each answer</small></div></div>
+    <div class="card-body">
+      <div class="fib-list">
+        <div class="fib-item"><label for="fib6-1">1. Sound travels as a __________ — like ripples spreading out in water.</label><input type="text" id="fib6-1" data-answer="wave" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint6-1">💡 Hint: Look at the first paragraph</div></div>
+        <div class="fib-item"><label for="fib6-2">2. The material that sound travels through is called a __________.</label><input type="text" id="fib6-2" data-answer="medium" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint6-2">💡 Hint: Look at the first paragraph</div></div>
+        <div class="fib-item"><label for="fib6-3">3. Sound cannot travel through a __________ like outer space.</label><input type="text" id="fib6-3" data-answer="vacuum" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint6-3">💡 Hint: Look at the "Sound Needs a Medium" box</div></div>
+        <div class="fib-item"><label for="fib6-4">4. Soft materials like carpet and curtains __________ sound.</label><input type="text" id="fib6-4" data-answer="absorb" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint6-4">💡 Hint: Look at the "Sound Can Be Absorbed" box</div></div>
+        <div class="fib-item"><label for="fib6-5">5. When sound reflects back to you from a hard surface, you hear an __________.</label><input type="text" id="fib6-5" data-answer="echo" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint6-5">💡 Hint: Look at the "Sound Can Be Reflected" box</div></div>
+      </div>
+      <button class="submit-btn" onclick="checkFib(6)">Check My Answers!</button>
+      <div class="score-bar" id="fib-score-6"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-quiz"><span class="icon">🏆</span><div><h2>Quiz Time!</h2><small>Choose the best answer for each question</small></div></div>
+    <div class="card-body">
+      <div class="quiz-list">
+        <div class="quiz-q"><p>1. What does sound need in order to travel?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>Heat energy</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>A medium — like air, water, or a solid</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>An electric current</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>Light energy</div></div></div>
+        <div class="quiz-q"><p>2. Why can't sound travel through outer space?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>It is too cold in space</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>There is no medium — no air — for sound to travel through</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>Space absorbs all sound waves</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>Sound waves travel too slowly to reach space</div></div></div>
+        <div class="quiz-q"><p>3. What happens when sound hits a hard smooth surface?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>It is completely absorbed</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>It reflects back and creates an echo</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>It travels through the surface</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>It gets louder each time it bounces</div></div></div>
+        <div class="quiz-q"><p>4. Which material would best absorb sound in a room?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>A concrete floor</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>Thick carpet and curtains</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>Glass windows</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>Brick walls</div></div></div>
+        <div class="quiz-q"><p>5. Sound travels outward from a vibrating object in the shape of...</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>Straight lines like light</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>Waves, like ripples in water</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>A single beam pointing in one direction</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>Small balls bouncing in all directions</div></div></div>
+      </div>
+      <button class="quiz-submit" onclick="submitQuiz(6)">Submit Quiz!</button>
+      <div class="score-bar" id="quiz-score-6"></div>
+    </div>
+  </div>
+
+  <div class="unit-nav"><div><div style="font-size:1.1rem;">Unit C2.4</div><span>Properties of Sound</span></div><div class="nav-btns"><button onclick="showUnit(5)">← Prev Unit</button><button onclick="showUnit(7)">Next Unit →</button></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     UNIT 7 · C2.5 · Vibrations Cause Sound
+═══════════════════════════════════════════════ -->
+
+<div id="unit-7" class="unit-section" style="display:none;">
+
+  <div class="card">
+    <div class="card-header ch-learn"><span class="icon">📖</span><div><h2>Learn It</h2><small>C2.5 · How Vibrations Cause Sound Waves</small></div></div>
+    <div class="card-body">
+      <div class="learn-intro" id="i7-0">Have you ever wondered where sound comes from? All sound starts with <strong>vibrations</strong> — very fast back-and-forth movements. When an object vibrates, it pushes on the air around it and creates <strong>sound waves</strong> that travel to our ears.<br><button class="speak-btn" onclick="speakEl('i7-0',this)">🔊 Read to me</button></div>
+      <div class="learn-grid">
+        <div class="learn-tile lt-a" id="i7-1"><div class="tile-icon">🎸</div><h3>What Is a Vibration?</h3><p>A <strong>vibration</strong> is a very fast back-and-forth movement. When you pluck a guitar string, you can see and feel it vibrate. These vibrations push on the air around them and create sound waves that travel to your ears.</p><button class="speak-btn" onclick="speakEl('i7-1',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-b" id="i7-2"><div class="tile-icon">🗣️</div><h3>Your Vocal Cords</h3><p>Put your fingers gently on your throat and hum. You will feel your <strong>vocal cords</strong> vibrating! When you talk or sing, air from your lungs makes your vocal cords vibrate. This vibration creates the sound of your voice.</p><button class="speak-btn" onclick="speakEl('i7-2',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-c" id="i7-3"><div class="tile-icon">🔔</div><h3>Pitch and Vibration Speed</h3><p>The <strong>faster</strong> something vibrates, the <strong>higher</strong> the pitch of the sound. The slower something vibrates, the lower the pitch. A small bell vibrates quickly and makes a high sound. A big drum vibrates slowly and makes a deep, low sound.</p><button class="speak-btn" onclick="speakEl('i7-3',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-d" id="i7-4"><div class="tile-icon">✋</div><h3>When Vibration Stops, Sound Stops</h3><p>Sound only lasts as long as the vibration lasts. When you touch a ringing bell with your hand, the vibration stops and the sound stops right away. This proves that it is the <strong>vibration</strong> that is making the sound — not anything else.</p><button class="speak-btn" onclick="speakEl('i7-4',this)">🔊 Read to me</button></div>
+      </div>
+      <div class="learn-summary" id="i7-5"><strong>Remember:</strong> All sound is caused by vibrations. Faster vibrations make higher-pitched sounds; slower vibrations make lower-pitched sounds. When the vibration stops, the sound stops too. Your voice is made by your vocal cords vibrating!<br><button class="speak-btn" onclick="speakEl('i7-5',this)">🔊 Read to me</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-drag"><span class="icon">🎯</span><div><h2>Sort It!</h2><small>Drag each object into the correct group</small></div></div>
+    <div class="card-body">
+      <div class="drag-instruction">☝️ Drag each item into the correct box — <em>Makes Sound Through Vibration</em> or <em>Does Not Make Sound</em></div>
+      <div class="drag-bank" id="drag-bank-7">
+        <div class="drag-item" draggable="true" data-correct="vibrates">🎸 Plucked guitar string</div>
+        <div class="drag-item" draggable="true" data-correct="silent">🪨 Still rock on ground</div>
+        <div class="drag-item" draggable="true" data-correct="vibrates">🥁 Struck drum skin</div>
+        <div class="drag-item" draggable="true" data-correct="silent">📖 Closed book on desk</div>
+        <div class="drag-item" draggable="true" data-correct="vibrates">🔔 Ringing bell</div>
+        <div class="drag-item" draggable="true" data-correct="silent">💧 Still water in a glass</div>
+        <div class="drag-item" draggable="true" data-correct="vibrates">🎻 Bowed violin string</div>
+        <div class="drag-item" draggable="true" data-correct="vibrates">🗣️ Vocal cords humming</div>
+      </div>
+      <div class="drag-cols">
+        <div><div class="drop-zone dz-left" data-zone="vibrates"><h4>🎵 Makes Sound (Vibrates)</h4></div></div>
+        <div><div class="drop-zone dz-right" data-zone="silent"><h4>🔕 Does Not Make Sound</h4></div></div>
+      </div>
+      <button class="reset-drag" onclick="resetDrag(7)">↩ Reset</button>
+      <button class="check-btn" onclick="checkDrag(7)">Check My Sorting!</button>
+      <div class="drag-feedback" id="drag-feedback-7"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-blank"><span class="icon">✏️</span><div><h2>Fill in the Blanks</h2><small>Use what you read above to fill in each answer</small></div></div>
+    <div class="card-body">
+      <div class="fib-list">
+        <div class="fib-item"><label for="fib7-1">1. All sound starts with __________ — very fast back-and-forth movements.</label><input type="text" id="fib7-1" data-answer="vibrations" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint7-1">💡 Hint: Look at the first paragraph</div></div>
+        <div class="fib-item"><label for="fib7-2">2. When you pluck a guitar string, it __________ and creates sound waves.</label><input type="text" id="fib7-2" data-answer="vibrates" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint7-2">💡 Hint: Look at the "What Is a Vibration?" box</div></div>
+        <div class="fib-item"><label for="fib7-3">3. When you talk, air from your lungs makes your vocal __________ vibrate.</label><input type="text" id="fib7-3" data-answer="cords" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint7-3">💡 Hint: Look at the "Your Vocal Cords" box</div></div>
+        <div class="fib-item"><label for="fib7-4">4. The faster something vibrates, the __________ the pitch of the sound.</label><input type="text" id="fib7-4" data-answer="higher" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint7-4">💡 Hint: Look at the "Pitch and Vibration Speed" box</div></div>
+        <div class="fib-item"><label for="fib7-5">5. When the vibration stops, the __________ stops too.</label><input type="text" id="fib7-5" data-answer="sound" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint7-5">💡 Hint: Look at the last tile</div></div>
+      </div>
+      <button class="submit-btn" onclick="checkFib(7)">Check My Answers!</button>
+      <div class="score-bar" id="fib-score-7"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-quiz"><span class="icon">🏆</span><div><h2>Quiz Time!</h2><small>Choose the best answer for each question</small></div></div>
+    <div class="card-body">
+      <div class="quiz-list">
+        <div class="quiz-q"><p>1. What causes all sound?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>Heat energy</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>Vibrations — very fast back-and-forth movements</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>Light waves</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>The movement of air on its own</div></div></div>
+        <div class="quiz-q"><p>2. How can you feel your vocal cords vibrate?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>Put your hand over your ear</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>Put your fingers gently on your throat and hum</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>Breathe in deeply through your nose</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>Hold your breath for ten seconds</div></div></div>
+        <div class="quiz-q"><p>3. What happens to the pitch when something vibrates faster?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>The pitch gets lower</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>The pitch gets higher</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>The pitch stays the same</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>The sound gets quieter</div></div></div>
+        <div class="quiz-q"><p>4. What happens to a sound when you stop the vibration?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>The sound gets louder</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>The sound stops too</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>The sound echoes around the room</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>The sound changes pitch</div></div></div>
+        <div class="quiz-q"><p>5. Why does a big drum make a low, deep sound?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>Because it is made of wood</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>Because it vibrates slowly</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>Because it is very heavy</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>Because it absorbs sound</div></div></div>
+      </div>
+      <button class="quiz-submit" onclick="submitQuiz(7)">Submit Quiz!</button>
+      <div class="score-bar" id="quiz-score-7"></div>
+    </div>
+  </div>
+
+  <div class="unit-nav"><div><div style="font-size:1.1rem;">Unit C2.5</div><span>How Vibrations Cause Sound</span></div><div class="nav-btns"><button onclick="showUnit(6)">← Prev Unit</button><button onclick="showUnit(8)">Next Unit →</button></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     UNIT 8 · C2.6 · How Materials Interact with Light and Sound
+═══════════════════════════════════════════════ -->
+
+<div id="unit-8" class="unit-section" style="display:none;">
+
+  <div class="card">
+    <div class="card-header ch-learn"><span class="icon">📖</span><div><h2>Learn It</h2><small>C2.6 · How Objects and Materials Interact with Light and Sound</small></div></div>
+    <div class="card-body">
+      <div class="learn-intro" id="i8-0">Different materials interact with light and sound in different ways. Some let light pass right through them. Some block light completely. Some absorb sound, and some bounce it back. Scientists use special words to describe how materials interact with light.<br><button class="speak-btn" onclick="speakEl('i8-0',this)">🔊 Read to me</button></div>
+      <div class="learn-grid">
+        <div class="learn-tile lt-a" id="i8-1"><div class="tile-icon">🪟</div><h3>Transparent Materials</h3><p><strong>Transparent</strong> materials let almost all light pass through clearly. You can see clearly through them. Clear window glass, clean water, and clear plastic wrap are transparent. Light passes through them without being blocked or scattered.</p><button class="speak-btn" onclick="speakEl('i8-1',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-b" id="i8-2"><div class="tile-icon">🌫️</div><h3>Translucent Materials</h3><p><strong>Translucent</strong> materials let some light through, but they scatter it so you cannot see clearly. Frosted glass, wax paper, and a thin shower curtain are translucent. You can tell there is light on the other side, but the image is blurry.</p><button class="speak-btn" onclick="speakEl('i8-2',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-c" id="i8-3"><div class="tile-icon">🧱</div><h3>Opaque Materials</h3><p><strong>Opaque</strong> materials block all light. No light passes through them. Wood, metal, brick, and thick cardboard are opaque. Opaque objects create sharp <strong>shadows</strong> because light cannot get through them at all.</p><button class="speak-btn" onclick="speakEl('i8-3',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-d" id="i8-4"><div class="tile-icon">🎙️</div><h3>Materials and Sound</h3><p>Soft, thick materials like foam and heavy fabric <strong>absorb</strong> sound and make rooms quieter. Hard, flat surfaces like concrete and glass <strong>reflect</strong> sound. Very thick and heavy materials can <strong>block</strong> sound from passing through completely.</p><button class="speak-btn" onclick="speakEl('i8-4',this)">🔊 Read to me</button></div>
+      </div>
+      <div class="learn-summary" id="i8-5"><strong>Remember:</strong> Transparent materials (like clear glass) let light through clearly. Translucent materials (like frosted glass) let some light through but scatter it. Opaque materials (like wood) block all light and create sharp shadows. For sound: soft materials absorb, hard materials reflect.<br><button class="speak-btn" onclick="speakEl('i8-5',this)">🔊 Read to me</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-drag"><span class="icon">🎯</span><div><h2>Sort It!</h2><small>Drag each material into the correct group</small></div></div>
+    <div class="card-body">
+      <div class="drag-instruction">☝️ Drag each material into the correct box — <em>Lets Light Through</em> or <em>Blocks Light</em></div>
+      <div class="drag-bank" id="drag-bank-8">
+        <div class="drag-item" draggable="true" data-correct="letsthrough">🪟 Clear window</div>
+        <div class="drag-item" draggable="true" data-correct="blocks">🧱 Brick wall</div>
+        <div class="drag-item" draggable="true" data-correct="letsthrough">🌫️ Frosted glass</div>
+        <div class="drag-item" draggable="true" data-correct="blocks">🚪 Wooden door</div>
+        <div class="drag-item" draggable="true" data-correct="letsthrough">💧 Clear water</div>
+        <div class="drag-item" draggable="true" data-correct="blocks">🔲 Metal sheet</div>
+        <div class="drag-item" draggable="true" data-correct="letsthrough">📜 Wax paper</div>
+        <div class="drag-item" draggable="true" data-correct="blocks">📦 Cardboard box</div>
+      </div>
+      <div class="drag-cols">
+        <div><div class="drop-zone dz-left" data-zone="letsthrough"><h4>☀️ Lets Light Through</h4></div></div>
+        <div><div class="drop-zone dz-right" data-zone="blocks"><h4>🚫 Blocks Light</h4></div></div>
+      </div>
+      <button class="reset-drag" onclick="resetDrag(8)">↩ Reset</button>
+      <button class="check-btn" onclick="checkDrag(8)">Check My Sorting!</button>
+      <div class="drag-feedback" id="drag-feedback-8"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-blank"><span class="icon">✏️</span><div><h2>Fill in the Blanks</h2><small>Use what you read above to fill in each answer</small></div></div>
+    <div class="card-body">
+      <div class="fib-list">
+        <div class="fib-item"><label for="fib8-1">1. Materials that let almost all light pass through clearly are called __________.</label><input type="text" id="fib8-1" data-answer="transparent" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint8-1">💡 Hint: Look at the first tile</div></div>
+        <div class="fib-item"><label for="fib8-2">2. Materials that let some light through but scatter it are called __________.</label><input type="text" id="fib8-2" data-answer="translucent" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint8-2">💡 Hint: Look at the "Translucent" box</div></div>
+        <div class="fib-item"><label for="fib8-3">3. Materials that block all light are called __________.</label><input type="text" id="fib8-3" data-answer="opaque" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint8-3">💡 Hint: Look at the "Opaque" box</div></div>
+        <div class="fib-item"><label for="fib8-4">4. Soft materials like foam __________ sound and make rooms quieter.</label><input type="text" id="fib8-4" data-answer="absorb" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint8-4">💡 Hint: Look at the "Materials and Sound" box</div></div>
+        <div class="fib-item"><label for="fib8-5">5. Opaque objects create sharp __________ because light cannot get through them.</label><input type="text" id="fib8-5" data-answer="shadows" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint8-5">💡 Hint: Look at the "Opaque" box</div></div>
+      </div>
+      <button class="submit-btn" onclick="checkFib(8)">Check My Answers!</button>
+      <div class="score-bar" id="fib-score-8"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-quiz"><span class="icon">🏆</span><div><h2>Quiz Time!</h2><small>Choose the best answer for each question</small></div></div>
+    <div class="card-body">
+      <div class="quiz-list">
+        <div class="quiz-q"><p>1. Which word describes a material that lets all light through clearly?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>Opaque</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>Transparent</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>Translucent</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>Reflective</div></div></div>
+        <div class="quiz-q"><p>2. What is an example of a translucent material?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>A brick wall</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>Frosted glass</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>A metal sheet</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>A wooden door</div></div></div>
+        <div class="quiz-q"><p>3. What kind of shadow does an opaque object create?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>A blurry, faint shadow</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>A sharp, dark shadow because no light passes through</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>No shadow at all</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>A coloured shadow</div></div></div>
+        <div class="quiz-q"><p>4. Why are walls in recording studios covered with soft foam?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>To reflect sound so it gets louder</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>To absorb sound and prevent echoes</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>To block all light from entering</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>To make the room look nicer</div></div></div>
+        <div class="quiz-q"><p>5. Which of these is opaque?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>Clear water</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">B</span>Frosted shower glass</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">C</span>A wooden door</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>A clear plastic wrap</div></div></div>
+      </div>
+      <button class="quiz-submit" onclick="submitQuiz(8)">Submit Quiz!</button>
+      <div class="score-bar" id="quiz-score-8"></div>
+    </div>
+  </div>
+
+  <div class="unit-nav"><div><div style="font-size:1.1rem;">Unit C2.6</div><span>Materials and Light and Sound</span></div><div class="nav-btns"><button onclick="showUnit(7)">← Prev Unit</button><button onclick="showUnit(9)">Next Unit →</button></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     UNIT 9 · C2.7 · Light and Heat
+═══════════════════════════════════════════════ -->
+
+<div id="unit-9" class="unit-section" style="display:none;">
+
+  <div class="card">
+    <div class="card-header ch-learn"><span class="icon">📖</span><div><h2>Learn It</h2><small>C2.7 · Light Sources That Emit Heat vs. Light with Little Heat</small></div></div>
+    <div class="card-body">
+      <div class="learn-intro" id="i9-0">Not all light sources make the same amount of <strong>heat</strong>. Some light sources give off a lot of heat when they make light. Others can make light while giving off very little heat. This makes some light sources much more <strong>efficient</strong> — which means they use energy wisely without wasting it.<br><button class="speak-btn" onclick="speakEl('i9-0',this)">🔊 Read to me</button></div>
+      <div class="learn-grid">
+        <div class="learn-tile lt-a" id="i9-1"><div class="tile-icon">🔆</div><h3>Light Sources That Emit Heat</h3><p><strong>Incandescent</strong> light bulbs have a thin wire inside that gets so hot it glows and makes light. Most of their energy becomes heat, not light — so they waste a lot of energy. Candles, fire, and the sun also emit both light and a lot of heat.</p><button class="speak-btn" onclick="speakEl('i9-1',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-b" id="i9-2"><div class="tile-icon">💡</div><h3>Light Sources with Little Heat</h3><p><strong>LED</strong> bulbs use electricity efficiently. They make bright light but give off very little heat. Fireflies create light through a chemical reaction in their bodies that produces almost no heat — scientists call this <strong>cold light</strong>. Glow sticks also produce cold light.</p><button class="speak-btn" onclick="speakEl('i9-2',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-c" id="i9-3"><div class="tile-icon">🌍</div><h3>Why It Matters — Energy</h3><p>When a bulb turns most of its energy into heat instead of light, it is wasting energy. LED bulbs are much more efficient because almost all of their energy becomes light. Using LEDs saves electricity and is better for the <strong>environment</strong>.</p><button class="speak-btn" onclick="speakEl('i9-3',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-d" id="i9-4"><div class="tile-icon">🔒</div><h3>Safety</h3><p>Light sources that produce a lot of heat can be <strong>dangerous</strong>. A hot incandescent bulb can cause burns if touched. Candles can start fires. LED bulbs are safer because they stay much cooler. This is one reason why homes and schools are switching to LED lighting.</p><button class="speak-btn" onclick="speakEl('i9-4',this)">🔊 Read to me</button></div>
+      </div>
+      <div class="learn-summary" id="i9-5"><strong>Remember:</strong> Incandescent bulbs, candles, and fire emit both light and a lot of heat. LED bulbs and fireflies produce light but very little heat — this is called cold light. LED bulbs are more energy-efficient and safer to use.<br><button class="speak-btn" onclick="speakEl('i9-5',this)">🔊 Read to me</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-drag"><span class="icon">🎯</span><div><h2>Sort It!</h2><small>Drag each light source into the correct group</small></div></div>
+    <div class="card-body">
+      <div class="drag-instruction">☝️ Drag each light source into the correct box — <em>Emits Light AND Heat</em> or <em>Emits Light, Little Heat</em></div>
+      <div class="drag-bank" id="drag-bank-9">
+        <div class="drag-item" draggable="true" data-correct="heat">🕯️ Candle</div>
+        <div class="drag-item" draggable="true" data-correct="cool">💡 LED Bulb</div>
+        <div class="drag-item" draggable="true" data-correct="heat">🔥 Campfire</div>
+        <div class="drag-item" draggable="true" data-correct="cool">🪲 Firefly</div>
+        <div class="drag-item" draggable="true" data-correct="heat">☀️ The Sun</div>
+        <div class="drag-item" draggable="true" data-correct="cool">🌟 Glow Stick</div>
+        <div class="drag-item" draggable="true" data-correct="heat">🔆 Incandescent Bulb</div>
+        <div class="drag-item" draggable="true" data-correct="cool">💫 Fluorescent Light</div>
+      </div>
+      <div class="drag-cols">
+        <div><div class="drop-zone dz-right" data-zone="heat"><h4>🔥 Emits Light AND Heat</h4></div></div>
+        <div><div class="drop-zone dz-left" data-zone="cool"><h4>❄️ Emits Light, Little Heat</h4></div></div>
+      </div>
+      <button class="reset-drag" onclick="resetDrag(9)">↩ Reset</button>
+      <button class="check-btn" onclick="checkDrag(9)">Check My Sorting!</button>
+      <div class="drag-feedback" id="drag-feedback-9"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-blank"><span class="icon">✏️</span><div><h2>Fill in the Blanks</h2><small>Use what you read above to fill in each answer</small></div></div>
+    <div class="card-body">
+      <div class="fib-list">
+        <div class="fib-item"><label for="fib9-1">1. Incandescent light bulbs turn most of their energy into __________, not light.</label><input type="text" id="fib9-1" data-answer="heat" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint9-1">💡 Hint: Look at the "Light Sources That Emit Heat" box</div></div>
+        <div class="fib-item"><label for="fib9-2">2. __________ bulbs make bright light but give off very little heat.</label><input type="text" id="fib9-2" data-answer="led" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint9-2">💡 Hint: Look at the "Light Sources with Little Heat" box</div></div>
+        <div class="fib-item"><label for="fib9-3">3. Light that is produced with almost no heat, like from a firefly, is called __________ light.</label><input type="text" id="fib9-3" data-answer="cold" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint9-3">💡 Hint: Look at the "Light Sources with Little Heat" box</div></div>
+        <div class="fib-item"><label for="fib9-4">4. Using LED bulbs saves electricity and is better for the __________.</label><input type="text" id="fib9-4" data-answer="environment" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint9-4">💡 Hint: Look at the "Why It Matters" box</div></div>
+        <div class="fib-item"><label for="fib9-5">5. Light sources that produce a lot of heat can be __________ if touched.</label><input type="text" id="fib9-5" data-answer="dangerous" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint9-5">💡 Hint: Look at the "Safety" box</div></div>
+      </div>
+      <button class="submit-btn" onclick="checkFib(9)">Check My Answers!</button>
+      <div class="score-bar" id="fib-score-9"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-quiz"><span class="icon">🏆</span><div><h2>Quiz Time!</h2><small>Choose the best answer for each question</small></div></div>
+    <div class="card-body">
+      <div class="quiz-list">
+        <div class="quiz-q"><p>1. What do incandescent light bulbs waste most of their energy as?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>Light</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>Heat</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>Sound</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>Electricity</div></div></div>
+        <div class="quiz-q"><p>2. Which of these produces light with very little heat?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>A candle</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>A firefly</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>An incandescent bulb</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>A campfire</div></div></div>
+        <div class="quiz-q"><p>3. Why are LED bulbs better for the environment than incandescent bulbs?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>They produce brighter light</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>They use less energy and produce less heat waste</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>They are less expensive to buy</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>They last only a short time</div></div></div>
+        <div class="quiz-q"><p>4. Why are LED bulbs safer than incandescent bulbs?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>They do not produce any light at all</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>Because they stay much cooler</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>Because they are made of soft material</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>Because they are very small</div></div></div>
+        <div class="quiz-q"><p>5. What is cold light?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>Light that only works in cold weather</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>Light produced with almost no heat, like from a firefly</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>Light that is blue or white in colour</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>Light from LED bulbs only</div></div></div>
+      </div>
+      <button class="quiz-submit" onclick="submitQuiz(9)">Submit Quiz!</button>
+      <div class="score-bar" id="quiz-score-9"></div>
+    </div>
+  </div>
+
+  <div class="unit-nav"><div><div style="font-size:1.1rem;">Unit C2.7</div><span>Light Sources and Heat</span></div><div class="nav-btns"><button onclick="showUnit(8)">← Prev Unit</button><button onclick="showUnit(10)">Next Unit →</button></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     UNIT 10 · C2.8 · Sensory Organs and Devices
+═══════════════════════════════════════════════ -->
+
+<div id="unit-10" class="unit-section" style="display:none;">
+
+  <div class="card">
+    <div class="card-header ch-learn"><span class="icon">📖</span><div><h2>Learn It</h2><small>C2.8 · Sensory Organs and Devices That Use Light and Sound</small></div></div>
+    <div class="card-body">
+      <div class="learn-intro" id="i10-0">Our bodies have amazing organs that detect light and sound. Scientists and engineers have also created many devices that work in a similar way — using the properties of light and sound to help us see things, hear things, and understand the world around us.<br><button class="speak-btn" onclick="speakEl('i10-0',this)">🔊 Read to me</button></div>
+      <div class="learn-grid">
+        <div class="learn-tile lt-a" id="i10-1"><div class="tile-icon">👁️</div><h3>Eyes and Light</h3><p>Our <strong>eyes</strong> detect light. Light enters through the pupil, bends through the lens, and forms an image at the back of the eye. <strong>Glasses</strong> help people who have trouble focusing light see clearly. Cameras work in a very similar way to the eye!</p><button class="speak-btn" onclick="speakEl('i10-1',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-b" id="i10-2"><div class="tile-icon">🔭</div><h3>Devices That Use Light</h3><p><strong>Telescopes</strong> collect and focus light from far-away objects so we can see stars and planets. <strong>Microscopes</strong> bend light to make tiny things look very large. Cameras capture images by focusing light. A <strong>periscope</strong> uses mirrors to reflect light around corners.</p><button class="speak-btn" onclick="speakEl('i10-2',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-c" id="i10-3"><div class="tile-icon">👂</div><h3>Ears and Sound</h3><p>Our <strong>ears</strong> detect sound waves. Sound waves travel into the ear canal and make the eardrum vibrate. <strong>Hearing aids</strong> are devices that make sounds louder for people who have trouble hearing, so they can take part fully in school and life.</p><button class="speak-btn" onclick="speakEl('i10-3',this)">🔊 Read to me</button></div>
+        <div class="learn-tile lt-d" id="i10-4"><div class="tile-icon">🩺</div><h3>Devices That Use Sound</h3><p><strong>Microphones</strong> detect sound and turn it into electrical signals. Stethoscopes help doctors hear heartbeats. <strong>Sonar</strong> uses sound waves bouncing off underwater objects to help ships detect the ocean floor or find fish. Ultrasound machines use sound to make pictures inside the body.</p><button class="speak-btn" onclick="speakEl('i10-4',this)">🔊 Read to me</button></div>
+      </div>
+      <div class="learn-summary" id="i10-5"><strong>Remember:</strong> Eyes detect light; ears detect sound. Many devices use the same properties: telescopes, microscopes, and cameras use light; microphones, stethoscopes, and sonar use sound. Some devices, like smartphones and computers, use both light and sound together.<br><button class="speak-btn" onclick="speakEl('i10-5',this)">🔊 Read to me</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-drag"><span class="icon">🎯</span><div><h2>Sort It!</h2><small>Drag each device into the correct group</small></div></div>
+    <div class="card-body">
+      <div class="drag-instruction">☝️ Drag each device into the correct box — <em>Uses Light</em> or <em>Uses Sound</em></div>
+      <div class="drag-bank" id="drag-bank-10">
+        <div class="drag-item" draggable="true" data-correct="useslight">🔭 Telescope</div>
+        <div class="drag-item" draggable="true" data-correct="usessound">🎙️ Microphone</div>
+        <div class="drag-item" draggable="true" data-correct="useslight">📷 Camera</div>
+        <div class="drag-item" draggable="true" data-correct="usessound">🩺 Stethoscope</div>
+        <div class="drag-item" draggable="true" data-correct="useslight">🔬 Microscope</div>
+        <div class="drag-item" draggable="true" data-correct="usessound">🚢 Sonar</div>
+        <div class="drag-item" draggable="true" data-correct="useslight">🪞 Periscope</div>
+        <div class="drag-item" draggable="true" data-correct="usessound">🏥 Ultrasound</div>
+      </div>
+      <div class="drag-cols">
+        <div><div class="drop-zone dz-left" data-zone="useslight"><h4>💡 Uses Light</h4></div></div>
+        <div><div class="drop-zone dz-right" data-zone="usessound"><h4>🔊 Uses Sound</h4></div></div>
+      </div>
+      <button class="reset-drag" onclick="resetDrag(10)">↩ Reset</button>
+      <button class="check-btn" onclick="checkDrag(10)">Check My Sorting!</button>
+      <div class="drag-feedback" id="drag-feedback-10"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-blank"><span class="icon">✏️</span><div><h2>Fill in the Blanks</h2><small>Use what you read above to fill in each answer</small></div></div>
+    <div class="card-body">
+      <div class="fib-list">
+        <div class="fib-item"><label for="fib10-1">1. Our __________ detect light by collecting it through the pupil.</label><input type="text" id="fib10-1" data-answer="eyes" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint10-1">💡 Hint: Look at the "Eyes and Light" box</div></div>
+        <div class="fib-item"><label for="fib10-2">2. __________ help people who have trouble focusing light to see clearly.</label><input type="text" id="fib10-2" data-answer="glasses" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint10-2">💡 Hint: Look at the "Eyes and Light" box</div></div>
+        <div class="fib-item"><label for="fib10-3">3. Our __________ detect sound waves that make the eardrum vibrate.</label><input type="text" id="fib10-3" data-answer="ears" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint10-3">💡 Hint: Look at the "Ears and Sound" box</div></div>
+        <div class="fib-item"><label for="fib10-4">4. A __________ uses mirrors to reflect light around corners.</label><input type="text" id="fib10-4" data-answer="periscope" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint10-4">💡 Hint: Look at the "Devices That Use Light" box</div></div>
+        <div class="fib-item"><label for="fib10-5">5. __________ uses sound waves bouncing off underwater objects to detect things below the surface.</label><input type="text" id="fib10-5" data-answer="sonar" placeholder="Type your answer..." autocomplete="off"><div class="fib-hint" id="hint10-5">💡 Hint: Look at the "Devices That Use Sound" box</div></div>
+      </div>
+      <button class="submit-btn" onclick="checkFib(10)">Check My Answers!</button>
+      <div class="score-bar" id="fib-score-10"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header ch-quiz"><span class="icon">🏆</span><div><h2>Quiz Time!</h2><small>Choose the best answer for each question</small></div></div>
+    <div class="card-body">
+      <div class="quiz-list">
+        <div class="quiz-q"><p>1. How do our eyes detect light?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>They send light out like a flashlight</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>Light enters the pupil, bends through the lens, and forms an image at the back of the eye</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>They absorb all light that touches the surface of the eye</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>They reflect light from a mirror at the back of the eye</div></div></div>
+        <div class="quiz-q"><p>2. Which device makes tiny things look very large by bending light?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>A telescope</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>A microscope</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>A periscope</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>A camera</div></div></div>
+        <div class="quiz-q"><p>3. What do hearing aids do?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>They help people see better in the dark</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>They make sounds louder for people who have trouble hearing</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>They block out all background noise</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>They record sounds and play them back later</div></div></div>
+        <div class="quiz-q"><p>4. How does sonar work?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>It uses light beams to scan the ocean floor</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>It uses sound waves that bounce off underwater objects</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>It uses electricity to detect metal objects</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>It uses heat sensors to find fish</div></div></div>
+        <div class="quiz-q"><p>5. Which of these uses LIGHT to work?</p><div class="quiz-options"><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">A</span>A stethoscope</div><div class="quiz-option" onclick="selectQ(this)" data-correct="true"><span class="opt-letter">B</span>A telescope</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">C</span>Sonar</div><div class="quiz-option" onclick="selectQ(this)" data-correct="false"><span class="opt-letter">D</span>A microphone</div></div></div>
+      </div>
+      <button class="quiz-submit" onclick="submitQuiz(10)">Submit Quiz!</button>
+      <div class="score-bar" id="quiz-score-10"></div>
+    </div>
+  </div>
+
+  <div class="unit-nav"><div><div style="font-size:1.1rem;">Unit C2.8</div><span>Sensory Organs and Devices</span></div><div class="nav-btns"><button onclick="showUnit(9)">← Prev Unit</button></div></div>
+</div>
+
+</main>
+
+<script>
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+const UNIT_SUBTITLES = [
+  'C1.1 — How Devices Affect Our Society',
+  'C1.2 — Impacts on the Environment',
+  'C2.1 — Natural and Artificial Light Sources',
+  'C2.2 — Objects That Emit vs. Reflect Light',
+  'C2.3 — Properties of Light',
+  'C2.4 — Properties of Sound',
+  'C2.5 — How Vibrations Cause Sound',
+  'C2.6 — How Materials Interact with Light and Sound',
+  'C2.7 — Light Sources and Heat',
+  'C2.8 — Sensory Organs and Devices'
+];
+
+let currentUnit = 1;
+function showUnit(n) {
+  currentUnit = n;
+  document.querySelectorAll('.unit-section').forEach((s, i) => {
+    s.style.display = (i + 1 === n) ? 'flex' : 'none';
+  });
+  document.querySelectorAll('nav a').forEach((a, i) => {
+    a.classList.toggle('active', i + 1 === n);
+  });
+  document.getElementById('unit-subtitle').textContent = UNIT_SUBTITLES[n - 1];
+  window.speechSynthesis.cancel();
+  document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking', 'was-speaking'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ══════════════════════════════════════════
+// SPEAK
+// ══════════════════════════════════════════
+let currentUtterance = null;
+function speakEl(id, btn) {
+  if (currentUtterance) {
+    window.speechSynthesis.cancel();
+    document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking', 'was-speaking'));
+    if (btn.classList.contains('was-speaking')) { currentUtterance = null; return; }
+  }
+  const el = document.getElementById(id);
+  const text = el.innerText
+    .replace(/🔊 Read to me/g, '')
+    .replace(/[💡🔊📻🎵📡🌟🎶🚨🦻🔉🚦📵🚑🏥😵📱✏️🏆🎯📖☀️⭐⚡🕯️🪲🔦🌃🐢🐋🚗🌿🔌➡️⬛🪞🌊〰️🚀🛋️🏔️🎸🗣️🔔✋🪟🌫️🧱🎙️🔆💡🌍🔒🔭👁️👂🩺🚢🏥🌕🦺🔆💫🔲📄🛏️🪑🎭🛖❄️🌑🌿🏠🖤⭐🔲📦🚪⭐💧📜🪞]/gu, '')
+    .trim();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.rate = 0.95; utter.pitch = 1.05;
+  utter.onend = () => { btn.classList.remove('speaking', 'was-speaking'); currentUtterance = null; };
+  btn.classList.add('speaking', 'was-speaking');
+  currentUtterance = utter;
+  window.speechSynthesis.speak(utter);
+}
+
+// ══════════════════════════════════════════
+// DRAG & DROP
+// ══════════════════════════════════════════
+let dragged = null;
+document.querySelectorAll('.drag-item').forEach(item => {
+  item.addEventListener('dragstart', () => { dragged = item; setTimeout(() => item.classList.add('dragging'), 0); });
+  item.addEventListener('dragend', () => item.classList.remove('dragging'));
+});
+document.querySelectorAll('.drop-zone, .drag-bank').forEach(zone => {
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('over'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+  zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('over'); if (dragged) zone.appendChild(dragged); dragged = null; });
+});
+
+function checkDrag(u) {
+  let correct = 0, total = 0;
+  document.querySelectorAll(`#unit-${u} .drop-zone`).forEach(zone => {
+    const zoneVal = zone.dataset.zone;
+    zone.querySelectorAll('.drag-item').forEach(item => {
+      total++; if (item.dataset.correct === zoneVal) correct++;
+    });
+  });
+  const fb = document.getElementById(`drag-feedback-${u}`);
+  fb.classList.add('show');
+  if (correct === 8 && total === 8) {
+    fb.className = 'drag-feedback show correct';
+    fb.textContent = '🎉 Perfect! You sorted all 8 correctly!';
+  } else {
+    fb.className = 'drag-feedback show wrong';
+    fb.textContent = `You got ${correct} out of 8 correct. Try again!`;
+  }
+}
+
+function resetDrag(u) {
+  const bank = document.querySelector(`#unit-${u} .drag-bank`);
+  document.querySelectorAll(`#unit-${u} .drag-item`).forEach(i => bank.appendChild(i));
+  const fb = document.getElementById(`drag-feedback-${u}`);
+  fb.classList.remove('show');
+}
+
+// ══════════════════════════════════════════
+// FILL IN BLANK
+// ══════════════════════════════════════════
+function checkFib(u) {
+  let score = 0;
+  for (let i = 1; i <= 5; i++) {
+    const inp  = document.getElementById(`fib${u}-${i}`);
+    const hint = document.getElementById(`hint${u}-${i}`);
+    const accepted = inp.dataset.answer.toLowerCase().split('|');
+    const val = inp.value.trim().toLowerCase().replace(/\s+/g, ' ');
+    inp.classList.remove('correct', 'wrong');
+    if (accepted.includes(val)) {
+      inp.classList.add('correct'); hint.classList.remove('show'); score++;
+    } else {
+      inp.classList.add('wrong'); hint.classList.add('show');
+    }
+  }
+  const bar = document.getElementById(`fib-score-${u}`);
+  const msgs = [
+    'Keep trying! Go back and read the text again. 📖',
+    'Good effort! Review the coloured boxes and try again. 💪',
+    "Nice! You're getting it — try the ones you missed. 😊",
+    'Great job! Almost perfect! 🌟',
+    'Amazing! Perfect score! 🎉'
+  ];
+  bar.textContent = `You got ${score}/5 correct. ${msgs[score - 1] || msgs[0]}`;
+  bar.className = `score-bar show ${score >= 4 ? 'great' : score >= 2 ? 'ok' : 'poor'}`;
+}
+
+// ══════════════════════════════════════════
+// QUIZ
+// ══════════════════════════════════════════
+function selectQ(opt) {
+  const q = opt.closest('.quiz-q');
+  if (q.dataset.answered) return;
+  q.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+  opt.classList.add('selected');
+}
+
+function submitQuiz(u) {
+  let score = 0;
+  document.querySelectorAll(`#unit-${u} .quiz-q`).forEach(q => {
+    q.dataset.answered = '1';
+    q.querySelectorAll('.quiz-option').forEach(o => {
+      const isC = o.dataset.correct === 'true';
+      if (o.classList.contains('selected')) {
+        o.classList.add(isC ? 'correct' : 'wrong');
+        if (isC) score++;
+      } else if (isC) {
+        o.classList.add('correct');
+      }
+    });
+  });
+  const bar = document.getElementById(`quiz-score-${u}`);
+  const msgs = {
+    5: '🏆 Perfect score! Outstanding work!',
+    4: '⭐ Great job! Almost perfect!',
+    3: '👍 Good effort! Review the ones you missed.',
+    2: '📖 Keep studying — go back and read again!',
+    1: "💪 Don't give up! Try reading the lesson again.",
+    0: '📚 Let\'s go back and read the Learn section first!'
+  };
+  bar.textContent = `${score}/5 — ${msgs[score]}`;
+  bar.className = `score-bar show ${score >= 4 ? 'great' : score >= 2 ? 'ok' : 'poor'}`;
+}
+
+// ══════════════════════════════════════════
+// HOVER-TO-READ (1 second, strips number, strips underscores)
+// ══════════════════════════════════════════
+let hoverTimer = null;
+let hoverCurrent = null;
+
+function stripNumber(text) { return text.replace(/^\d+\.\s*/, '').trim(); }
+
+function hoverSpeak(el) {
+  if (hoverCurrent === el) return;
+  window.speechSynthesis.cancel();
+  if (hoverCurrent) hoverCurrent.classList.remove('hov-reading');
+  hoverCurrent = el;
+  el.classList.add('hov-reading');
+  const raw = el.innerText
+    .replace(/[💡🔊📻🎵📡🌟🎶🚨🦻🔉🚦📵🚑🏥😵📱✏️🏆🎯📖☀️⭐⚡🕯️🪲🔦🌃🐢🐋🚗🌿🔌➡️⬛🪞🌊〰️🚀🛋️🏔️🎸🗣️🔔✋🪟🌫️🧱🎙️🔆💡🌍🔒🔭👁️👂🩺🚢🏥🌕🦺🔆💫🔲📄🛏️🪑🎭🛖❄️🌑🌿🏠🖤]/gu, '')
+    .replace(/_+/g, 'blank')
+    .trim();
+  const text = stripNumber(raw);
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.rate = 0.95; utter.pitch = 1.05;
+  utter.onend = () => { el.classList.remove('hov-reading'); if (hoverCurrent === el) hoverCurrent = null; };
+  window.speechSynthesis.speak(utter);
+}
+
+function attachHoverRead(selector) {
+  document.querySelectorAll(selector).forEach(el => {
+    el.classList.add('hoverable-q');
+    el.addEventListener('mouseenter', () => {
+      el.classList.add('hov-pending');
+      hoverTimer = setTimeout(() => { el.classList.remove('hov-pending'); hoverSpeak(el); }, 1000);
+    });
+    el.addEventListener('mouseleave', () => {
+      clearTimeout(hoverTimer);
+      el.classList.remove('hov-pending');
+      if (hoverCurrent === el) {
+        window.speechSynthesis.cancel();
+        el.classList.remove('hov-reading');
+        hoverCurrent = null;
+      }
+    });
+  });
+}
+
+attachHoverRead('.quiz-q p');
+attachHoverRead('.fib-item label');
+</script>
+
+</body>
+</html>
